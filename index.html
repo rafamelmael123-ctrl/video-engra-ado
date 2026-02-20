@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Desafio: Tente Não Rir</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        #overlay {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        #contador {
+            font-size: 24px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Desafio: Tente Não Rir 😂</h1>
+
+<iframe
+    width="800"
+    height="450"
+    src="https://www.youtube.com/embed/Du3Sgte4sGE?autoplay=1"
+    frameborder="0"
+    allow="autoplay">
+</iframe>
+
+<div id="overlay">
+    Próximo vídeo em <span id="contador">5</span>...
+</div>
+
+<script>
+    // Depois de 20 segundos mostra overlay
+    setTimeout(() => {
+        document.getElementById("overlay").style.display = "block";
+
+        let tempo = 5;
+        let contador = document.getElementById("contador");
+
+        let intervalo = setInterval(() => {
+            tempo--;
+            contador.innerText = tempo;
+
+            if (tempo === 0) {
+                clearInterval(intervalo);
+                window.location.href = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+            }
+        }, 1000);
+
+    }, 20000);
+</script>
+
+</body>
+</html>
